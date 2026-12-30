@@ -1,31 +1,27 @@
-// Finds the largest of three numbers using nested if
 #include <iostream>
+
+bool isPrime(int n)
+{
+    if (n <= 1) return false;
+    for (int i = 2; i * i <= n; ++i) {
+        if (n % i == 0) return false;
+    }
+    return true;
+}
+
 int main() {
-    double a{}, b{}, c{};
-    std::cout << "Enter three numbers: ";
-    if (!(std::cin >> a >> b >> c)) {
-        std::cerr << "Invalid input!\n";
-        return 1;
-    }
-
-    double largest{};
-
-    if (a >= b) {
-        if (a >= c) {
-            largest = a;
-        } else {
-            largest = c;
-        }
-    } else {
-        if (b >= c) {
-            largest = b;
-        } else {
-            largest = c;
+    std::cout << "Prime numbers between 1 and 200:\n";
+    
+    int count = 0;
+    for (int i = 1; i <= 200; ++i) {
+        if (isPrime(i)) {
+            std::cout << i << "\t";
+            count++;
+            // Format output into 10 numbers per line for readability
+            if (count % 10 == 0) std::cout << "\n";
         }
     }
-
-    std::cout << "The largest number is: " << largest << "\n";
-
+    std::cout << "\n";
+    system("pause");
     return 0;
 }
-```[cite: 1]

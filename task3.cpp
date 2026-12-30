@@ -1,39 +1,26 @@
-//  Simple calculator using switch with error handling
 #include <iostream>
 
 int main() {
-    double num1{}, num2{};
-    char op{};
+    int num;
+    std::cout << "Enter a non-negative integer: ";
+    std::cin >> num;
 
-    std::cout << "Enter first number: ";
-    std::cin >> num1;
-    std::cout << "Enter operator (+, -, *, /): ";
-    std::cin >> op;
-    std::cout << "Enter second number: ";
-    std::cin >> num2;
-
-    std::cout << "\n--- Calculation Result ---\n";
-    switch (op) {
-        case '+':
-            std::cout << num1 << " + " << num2 << " = " << (num1 + num2) << "\n";
-            break;
-        case '-':
-            std::cout << num1 << " - " << num2 << " = " << (num1 - num2) << "\n";
-            break;
-        case '*':
-            std::cout << num1 << " * " << num2 << " = " << (num1 * num2) << "\n";
-            break;
-        case '/':
-            if (num2 == 0) {
-                std::cerr << "Error: Division by zero is undefined!\n";
-            } else {
-                std::cout << num1 << " / " << num2 << " = " << (num1 / num2) << "\n";
-            }
-            break;
-        default:
-            std::cerr << "Error: Invalid operator chosen! Use +, -, *, or /.\n";
-            break;
+    if (num < 0) {
+        std::cout << "Factorial is not defined for negative numbers.\n";
+        return 1;
     }
+    unsigned long long factorial = 1;
+    for (int i = 1; i <= num; ++i) {
+        factorial *= i;
+    }
+    int temp = num;
+    int digitSum = 0;
+    while (temp > 0) {
+        digitSum += temp % 10;
+        temp /= 10;
+    }
+    std::cout << "Factorial of " << num << " = " << factorial << "\n";
+    std::cout << "Sum of digits of " << num << " = " << digitSum << "\n";
 
     return 0;
 }
