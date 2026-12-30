@@ -1,24 +1,47 @@
-// Calculates grades based on MNSUAM semester rules
-#include <iostream>
-int main() {
-    double marks{};
-    std::cout << "Enter marks (0-100): ";
-    if (!(std::cin >> marks) || marks < 0 || marks > 100) {
-        std::cerr << "Invalid marks entered! Please enter a value between 0 and 100.\n";
-        return 1;
-    }
 
-    std::cout << "Result: ";
-    if (marks >= 85)      std::cout << "A (4.00 - Excellent)\n";
-    else if (marks >= 80) std::cout << "A- (3.67 - Very Good)\n";
-    else if (marks >= 75) std::cout << "B+ (3.33 - Good)\n";
-    else if (marks >= 71) std::cout << "B (3.00 - Above Average)\n";
-    else if (marks >= 68) std::cout << "B- (2.67 - Average)\n";
-    else if (marks >= 64) std::cout << "C+ (2.33 - Below Average)\n";
-    else if (marks >= 60) std::cout << "C (2.00 - Satisfactory)\n";
-    else if (marks >= 57) std::cout << "C- (1.67 - Pass)\n";
-    else if (marks >= 53) std::cout << "D+ (1.33 - Pass)\n";
-    else if (marks >= 50) std::cout << "D (1.00 - Minimum Pass)\n";
-    else                  std::cout << "F (0.00 - Fail)\n";
-   return 0;
+#include <iostream>
+#include <cassert>
+#include <cmath>
+using namespace std;
+
+const double PI = 3.141592653589793;
+
+// Area of a circle given radius
+double area(double radius) {
+    assert(radius >= 0.0);
+    return PI * radius * radius;
+}
+
+// Area of a rectangle given length and width
+double area(double length, double width) {
+    assert(length >= 0.0 && width >= 0.0);
+    return length * width;
+}
+
+// Area of a triangle given base and height
+double area(double base, double height, bool isTriangle) {
+    assert(base >= 0.0 && height >= 0.0);
+    if (isTriangle) {
+        return 0.5 * base * height;
+    }
+    return base * height;
+}
+
+int main() {
+    const double EPS = 1e-5;
+
+    // Circle: radius = 2.0 -> pi * 4
+    assert(fabs(area(2.0) - (4.0 * PI)) < EPS);
+
+    // Rectangle: length = 5.0, width = 4.0 -> 20.0
+    assert(fabs(area(5.0, 4.0) - 20.0) < EPS);
+
+    // Triangle: base = 6.0, height = 5.0 -> 15.0
+    assert(fabs(area(6.0, 5.0, true) - 15.0) < EPS);
+
+    cout << "Circle area (r = 3.5): " << area(3.5) << endl;
+    cout << "Rectangle area (8 x 4): " << area(8.0, 4.0) << endl;
+    cout << "Triangle area (base = 10, height = 6): " << area(10.0, 6.0, true) << endl;
+
+    return 0;
 }

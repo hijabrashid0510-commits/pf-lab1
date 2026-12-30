@@ -1,26 +1,20 @@
 #include <iostream>
+#include <cassert>
+using namespace std;
+void divideWithRemainder(int dividend, int divisor, int &quotient, int &remainder) {
+    assert(divisor != 0); 
+    quotient = dividend / divisor;
+    remainder = dividend % divisor;
+}
 
 int main() {
-    int num;
-    std::cout << "Enter a non-negative integer: ";
-    std::cin >> num;
-
-    if (num < 0) {
-        std::cout << "Factorial is not defined for negative numbers.\n";
-        return 1;
-    }
-    unsigned long long factorial = 1;
-    for (int i = 1; i <= num; ++i) {
-        factorial *= i;
-    }
-    int temp = num;
-    int digitSum = 0;
-    while (temp > 0) {
-        digitSum += temp % 10;
-        temp /= 10;
-    }
-    std::cout << "Factorial of " << num << " = " << factorial << "\n";
-    std::cout << "Sum of digits of " << num << " = " << digitSum << "\n";
+    int q = 0, r = 0;
+    divideWithRemainder(29, 5, q, r);
+    assert(q == 5 && r == 4);
+    cout << "29 divided by 5 -> Quotient: " << q << ", Remainder: " << r << endl;
+    divideWithRemainder(20, 4, q, r);
+    assert(q == 5 && r == 0);
+    cout << "20 divided by 4 -> Quotient: " << q << ", Remainder: " << r << endl;
 
     return 0;
 }
